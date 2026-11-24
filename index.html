@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бед Санті — allwin</title>
+<meta name="description" content="Бед Санті: Naughty Pass, бонуси за бали та Santi’s Top List з призовим фондом 500 000 ₴.">
+<meta name="theme-color" content="#09090c">
+<link rel="preload" href="assets/kv-santa.webp" as="image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main>
+<!-- ============ KV / HERO ============ -->
+<section class="kv" id="kv" data-state="pre" aria-label="Бед Санті">
+  <!-- KV scene 1: Pre-party -->
+  <div class="kv__scene is-active" data-scene="pre">
+  <div class="kv__photo" aria-hidden="true">
+    <div class="kv__layer kv__pattern" data-depth="0.15"><img src="assets/kv-pattern.webp" alt=""></div>
+    <div class="kv__layer kv__sticks kv__sticks--back" data-depth="0.35"><span class="stick glass glass--back"></span></div>
+    <div class="kv__layer kv__rim" data-depth="0.5">
+      <svg width="494" height="490" viewBox="0 0 494 490"><defs><filter id="rimBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter></defs>
+        <ellipse cx="246.8" cy="212.7" rx="159.5" ry="122.8" transform="rotate(-71.9 246.8 212.7)" fill="#FF6F00" fill-opacity=".9" filter="url(#rimBlur)"/></svg>
+    </div>
+    <div class="kv__layer kv__santa" data-depth="0.7"><img src="assets/kv-santa.webp" width="1228" height="752" alt=""></div>
+    <div class="kv__layer kv__sticks kv__sticks--front" data-depth="1"><span class="stick glass glass--front"></span></div>
+  </div>
+  <div class="kv__photo-m" aria-hidden="true">
+    <img class="kvm__pattern" src="assets/kvm-pattern.webp" alt="">
+    <img class="kvm__santa" src="assets/kv-santa.webp" alt="">
+    <div class="kvm__glow"></div>
+    <div class="kvm__sticks"><span class="stick glass glass--m-r"></span><span class="stick glass glass--m-l"></span></div>
+    <div class="kvm__scrim"></div>
+  </div>
+  </div>
+
+  <!-- KV scene 2: Party -->
+  <div class="kv__scene" data-scene="party" aria-hidden="true">
+    <div class="kv__photo">
+      <div class="kv__layer kv__pattern kv__pattern--party" data-depth="0.15"><img src="assets/kv/p-pattern.webp" alt="" loading="lazy"></div>
+      <div class="kv__layer kv__sticks kv__sticks--back" data-depth="0.35"><span class="stick glass glass--back"></span></div>
+      <div class="kv__layer kv__santa kv__santa--party" data-depth="0.7"><img src="assets/kv/p-santa.webp" width="686" height="660" alt="" loading="lazy"></div>
+      <div class="kv__layer kv__obj" data-depth="0.9" style="--x:329px;--y:304.5px;--w:131px;--h:132px;--i:0"><img src="assets/kv/p-confetti1.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="0.5" style="--x:455px;--y:218px;--w:67px;--h:67px;--i:1"><img src="assets/kv/p-confetti2.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="0.6" style="--x:945px;--y:49px;--w:96px;--h:94px;--i:2"><img src="assets/kv/p-confetti3.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="1.1" style="--x:989px;--y:450px;--w:161px;--h:166px;--i:3"><img src="assets/kv/p-confetti4.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="0.55" style="--x:279.7px;--y:36px;--w:121px;--h:121px;--i:4"><img src="assets/kv/p-chip.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="0.95" style="--x:909px;--y:54px;--w:226px;--h:226px;--i:5"><img src="assets/kv/p-card.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="0.75" style="--x:377px;--y:101px;--w:114px;--h:114px;--i:6"><img src="assets/kv/p-box1.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="0.85" style="--x:1069px;--y:272px;--w:165px;--h:165px;--i:7"><img src="assets/kv/p-box2.png" alt=""></div>
+      <div class="kv__layer kv__obj" data-depth="1.2" style="--x:229px;--y:394px;--w:359px;--h:359px;--i:8"><img src="assets/kv/p-dice.png" alt=""></div>
+      <div class="kv__layer kv__sticks kv__sticks--front" data-depth="1"><span class="stick glass glass--front"></span></div>
+      <div class="kv__flashes"></div>
+    </div>
+    <div class="kv__photo-m">
+      <img class="kvm__pattern kvm__pattern--party" src="assets/kv/pm-pattern.webp" alt="" loading="lazy">
+      <img class="kvm__santa kvm__santa--party" src="assets/kv/pm-santa.webp" alt="" loading="lazy">
+      <div class="kvm__obj" style="--x:105.7px;--y:148.2px;--w:41px;--h:41px;--i:0"><img src="assets/kv/pm-confetti1.png" alt=""></div>
+      <div class="kvm__obj" style="--x:141.6px;--y:104.1px;--w:26px;--h:26px;--i:1"><img src="assets/kv/pm-confetti2.png" alt=""></div>
+      <div class="kvm__obj" style="--x:309.7px;--y:-1.9px;--w:37px;--h:37px;--i:2"><img src="assets/kv/pm-confetti3.png" alt=""></div>
+      <div class="kvm__obj" style="--x:267.7px;--y:173.7px;--w:62px;--h:64px;--i:3"><img src="assets/kv/pm-confetti4.png" alt=""></div>
+      <div class="kvm__obj" style="--x:163.5px;--y:-13.7px;--w:43px;--h:43px;--i:4"><img src="assets/kv/pm-chip.png" alt=""></div>
+      <div class="kvm__obj" style="--x:321.8px;--y:26.3px;--w:61px;--h:61px;--i:5"><img src="assets/kv/pm-box.png" alt=""></div>
+      <div class="kvm__obj" style="--x:34.4px;--y:152.1px;--w:139px;--h:139px;--i:6"><img src="assets/kv/pm-dice.png" alt=""></div>
+      <div class="kvm__sticks"><span class="stick glass glass--m-r"></span><span class="stick glass glass--m-l"></span></div>
+      <div class="kvm__scrim"></div>
+      <div class="kv__flashes"></div>
+    </div>
+    <div class="kv__wash"></div>
+  </div>
+
+  <!-- KV scene 3: After-party -->
+  <div class="kv__scene" data-scene="after" aria-hidden="true">
+    <div class="kv__photo">
+      <div class="kv__layer kv__pattern kv__pattern--after" data-depth="0.15"><img src="assets/kv/a-pattern.webp" alt="" loading="lazy"></div>
+      <div class="kv__layer kv__sticks kv__sticks--back" data-depth="0.35"><span class="stick glass glass--back"></span></div>
+      <div class="kv__layer kv__santa kv__santa--after" data-depth="0.6"><img src="assets/kv/a-santa.webp" width="1288" height="703" alt="" loading="lazy"></div>
+      <div class="kv__sweep"></div>
+      <div class="kv__layer kv__sticks kv__sticks--front" data-depth="1"><span class="stick glass glass--front"></span></div>
+    </div>
+    <div class="kv__photo-m">
+      <img class="kvm__pattern kvm__pattern--after" src="assets/kv/am-pattern.webp" alt="" loading="lazy">
+      <img class="kvm__santa kvm__santa--after" src="assets/kv/am-santa.webp" alt="" loading="lazy">
+      <img class="kvm__shade" src="assets/kv/am-ellipse.png" alt="" loading="lazy">
+      <div class="kvm__sticks"><span class="stick glass glass--m-r"></span><span class="stick glass glass--m-l"></span></div>
+      <div class="kvm__scrim"></div>
+      <div class="kv__sweep"></div>
+    </div>
+  </div>
+
+  <canvas class="kv__fx" aria-hidden="true"></canvas>
+  <div class="kv__fade" aria-hidden="true"></div>
+
+  <div class="kv__content">
+    <div class="kv__text">
+      <h1 class="kv__title">
+        <span class="kv__word" data-split>Бед</span>
+        <span class="kv__word kv__word--accent" data-split>Санті</span>
+      </h1>
+      <p class="kv__subtitle">Хорошим бути необов’язково.</p>
+    </div>
+    <div class="kv__prize">
+      <p class="kv__prize-label">Призовий фонд Santi’s Top List</p>
+      <div class="plate plate--xl"><span class="plate__l"></span><span class="plate__body"><span data-count="500000">500 000</span>&nbsp;₴</span><span class="plate__r"></span></div>
+    </div>
+    <div class="kv__cta">
+      <a class="btn btn--cta btn--lg kv__btn" href="#pass">Взяти участь</a>
+      <p class="kv__cta-note">Грай у Sports та Casino — бали нараховуються автоматично</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ============ NAUGHTY PASS (ticket) ============ -->
+<section class="pass reveal" id="pass" aria-label="Naughty Pass">
+  <div class="pass__stub">
+    <div class="pass__barcode" aria-hidden="true"><i style="--w:17px"></i><i style="--w:6px"></i><i style="--w:6px"></i><i style="--w:6px"></i><i style="--w:8px"></i><i style="--w:6px"></i><i style="--w:2px"></i><i style="--w:2px"></i><i style="--w:2px"></i><i style="--w:8px"></i><i style="--w:6px"></i><i style="--w:6px"></i><i style="--w:8px"></i><i style="--w:2px"></i><i style="--w:2px"></i><i style="--w:6px"></i><i style="--w:8px"></i><i style="--w:2px"></i></div>
+    <div class="pass__brand">
+      <span class="pass__naughty">Naughty</span>
+      <span class="pass__word">Pass</span>
+      <span class="pass__id">ID 73***09 · ти в грі</span>
+    </div>
+  </div>
+  <div class="pass__body">
+    <div class="pass__stats">
+      <div class="stat">
+        <p class="stat__label">Доступно для обміну</p>
+        <p class="stat__value"><span data-count="1250">1 250</span><small>NP</small></p>
+        <p class="stat__hint">обмінюй у Naughty List</p>
+      </div>
+      <span class="pass__sep" aria-hidden="true"></span>
+      <div class="stat">
+        <p class="stat__label">Зароблено за акцію</p>
+        <p class="stat__value"><span data-count="3750">3 750</span><small>NP</small></p>
+        <p class="stat__hint">іде в рейтинг повністю</p>
+      </div>
+      <span class="pass__sep" aria-hidden="true"></span>
+      <div class="stat stat--place">
+        <p class="stat__label">Моє місце</p>
+        <p class="stat__value">#<span data-count="18">18</span></p>
+        <p class="stat__hint stat__hint--accent">до призового #15 — ще 600 NP</p>
+      </div>
+      <div class="pass__actions">
+        <a class="btn btn--outline" href="#">До казино</a>
+        <a class="btn btn--outline" href="#">До спорту</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NAUGHTY LIST (bonuses) ============ -->
+<section class="section" id="bonuses" aria-labelledby="bonuses-title">
+  <div class="section__head reveal">
+    <div>
+      <p class="eyebrow">Бали — на бонуси</p>
+      <h2 class="h2" id="bonuses-title">Naughty Pass</h2>
+    </div>
+    <p class="section__aside">Нові бонуси щотижня.<br class="d-only"> Кожен тип — до 5 обмінів за акцію.</p>
+  </div>
+
+  <div class="stages reveal-stagger">
+    <article class="stage is-open is-current" data-kv="pre" role="button" tabindex="0" aria-pressed="true" aria-label="Показати КВ Pre-party">
+      <div class="stage__top"><span class="stage__num">01</span><span class="stage__pill">Відкрито</span></div>
+      <h3 class="stage__name">Pre-party</h3>
+      <p class="stage__dates"><span class="d-only">21–27 грудня</span><span class="m-only">21–27.12</span></p>
+      <p class="stage__status m-only">Відкрито</p>
+    </article>
+    <article class="stage is-locked" data-kv="party" role="button" tabindex="0" aria-pressed="false" aria-label="Показати КВ Party">
+      <div class="stage__top"><span class="stage__num">02</span><span class="stage__pill"><img src="assets/lock.svg" width="14" height="14" alt="">Вхід з 28.12</span></div>
+      <div class="stage__row">
+        <div><h3 class="stage__name">Party</h3><p class="stage__dates"><span class="d-only">28 грудня – 3 січня</span><span class="m-only">28.12–03.01</span></p><p class="stage__status m-only">+6 · з 28.12</p></div>
+        <img class="stage__rope" src="assets/velvet-rope.svg" width="64" height="40" alt="">
+      </div>
+    </article>
+    <article class="stage is-locked" data-kv="after" role="button" tabindex="0" aria-pressed="false" aria-label="Показати КВ After-party">
+      <div class="stage__top"><span class="stage__num">03</span><span class="stage__pill"><img src="assets/lock.svg" width="14" height="14" alt="">Вхід з 04.01</span></div>
+      <div class="stage__row">
+        <div><h3 class="stage__name">After-party</h3><p class="stage__dates"><span class="d-only">4–10 січня</span><span class="m-only">04–10.01</span></p><p class="stage__status m-only">+6 · з 04.01</p></div>
+        <img class="stage__rope" src="assets/velvet-rope.svg" width="64" height="40" alt="">
+      </div>
+    </article>
+  </div>
+
+  <div class="filters reveal">
+    <div class="tabs" role="tablist" aria-label="Тип бонусу">
+      <span class="tabs__ink" aria-hidden="true"></span>
+      <button class="tabs__btn is-active" role="tab" aria-selected="true" data-filter="all"><span class="d-only">Усі бонуси</span><span class="m-only">Усі</span></button>
+      <button class="tabs__btn" role="tab" aria-selected="false" data-filter="fs">FS</button>
+      <button class="tabs__btn" role="tab" aria-selected="false" data-filter="freebet">Freebet</button>
+      <button class="tabs__btn" role="tab" aria-selected="false" data-filter="pwb">PWB</button>
+    </div>
+    <p class="filters__meta d-only">Pre-party&nbsp; · &nbsp;<span data-bonus-count>6</span> бонусів у списку</p>
+  </div>
+
+  <div class="bonus-grid" id="bonus-grid">
+    <article class="bonus" data-type="fs">
+      <div class="bonus__visual">
+        <img class="bonus__img d-only" src="assets/card1.png" alt="" loading="lazy">
+        <img class="bonus__float bonus__float--card d-only" src="assets/card1-obj-card.png" alt="" loading="lazy" style="--ox:13%;--oy:89%">
+        <img class="bonus__img m-only" src="assets/cardm1.png" alt="" loading="lazy">
+        <span class="bonus__type">FS</span>
+        <span class="bonus__counter"><i></i>2/5</span>
+      </div>
+      <div class="bonus__body">
+        <div class="bonus__head"><h3 class="bonus__title">15 FS</h3><p class="bonus__sub">У слотах Casino</p></div>
+        <span class="bonus__counter bonus__counter--m">2/5</span>
+        <div class="bonus__foot">
+          <div class="bonus__price"><b>100</b><em>NP</em><small>Naughty Points</small></div>
+          <button class="btn btn--cta btn--md bonus__btn" type="button">Забрати</button>
+        </div>
+      </div>
+    </article>
+    <article class="bonus" data-type="fs">
+      <div class="bonus__visual">
+        <img class="bonus__img d-only" src="assets/card2.png" alt="" loading="lazy">
+        <img class="bonus__float bonus__float--card d-only" src="assets/card2-obj-card1.png" alt="" loading="lazy" style="--ox:13%;--oy:89%">
+        <img class="bonus__float bonus__float--card d-only" src="assets/card2-obj-card2.png" alt="" loading="lazy" style="--ox:16%;--oy:29%">
+        <img class="bonus__float bonus__float--dice d-only" src="assets/card2-obj-dice.png" alt="" loading="lazy" style="--ox:84%;--oy:76%">
+        <img class="bonus__img m-only" src="assets/cardm2.png" alt="" loading="lazy">
+        <span class="bonus__type">FS</span>
+        <span class="bonus__counter"><i></i>0/5</span>
+      </div>
+      <div class="bonus__body">
+        <div class="bonus__head"><h3 class="bonus__title">25 FS</h3><p class="bonus__sub">У слотах Casino</p></div>
+        <span class="bonus__counter bonus__counter--m">0/5</span>
+        <div class="bonus__foot">
+          <div class="bonus__price"><b>150</b><em>NP</em><small>Naughty Points</small></div>
+          <button class="btn btn--cta btn--md bonus__btn" type="button">Забрати</button>
+        </div>
+      </div>
+    </article>
+    <article class="bonus is-soldout" data-type="freebet">
+      <div class="bonus__visual">
+        <img class="bonus__img d-only" src="assets/card3.png" alt="" loading="lazy">
+        <img class="bonus__img m-only" src="assets/cardm3.png" alt="" loading="lazy">
+        <span class="bonus__type">Freebet</span>
+        <span class="bonus__counter"><i></i>5/5</span>
+        <span class="bonus__stamp">Sold out</span>
+      </div>
+      <div class="bonus__body">
+        <div class="bonus__head"><h3 class="bonus__title">Фрібет 50 ₴</h3><p class="bonus__sub">На ставки у Sports</p></div>
+        <span class="bonus__counter bonus__counter--m">5/5</span>
+        <div class="bonus__foot">
+          <div class="bonus__price"><b>130</b><em>NP</em><small>Naughty Points</small></div>
+          <button class="btn btn--cta btn--md bonus__btn" type="button" disabled><span class="d-only">Ліміт вичерпано</span><span class="m-only">Ліміт 5/5</span></button>
+        </div>
+      </div>
+    </article>
+    <article class="bonus" data-type="freebet">
+      <div class="bonus__visual">
+        <img class="bonus__img d-only" src="assets/card4.png" alt="" loading="lazy">
+        <img class="bonus__img m-only" src="assets/cardm4.png" alt="" loading="lazy">
+        <span class="bonus__type">Freebet</span>
+        <span class="bonus__counter"><i></i>1/5</span>
+      </div>
+      <div class="bonus__body">
+        <div class="bonus__head"><h3 class="bonus__title">Фрібет 100 ₴</h3><p class="bonus__sub">На ставки у Sports</p></div>
+        <span class="bonus__counter bonus__counter--m">1/5</span>
+        <div class="bonus__foot">
+          <div class="bonus__price"><b>250</b><em>NP</em><small>Naughty Points</small></div>
+          <button class="btn btn--cta btn--md bonus__btn" type="button">Забрати</button>
+        </div>
+      </div>
+    </article>
+    <article class="bonus" data-type="pwb">
+      <div class="bonus__visual">
+        <img class="bonus__img d-only" src="assets/card5.png" alt="" loading="lazy">
+        <img class="bonus__img m-only" src="assets/cardm5.png" alt="" loading="lazy">
+        <span class="bonus__type">PWB</span>
+        <span class="bonus__counter"><i></i>0/5</span>
+      </div>
+      <div class="bonus__body">
+        <div class="bonus__head"><h3 class="bonus__title">Бонус 100 ₴</h3><p class="bonus__sub">Бонус з відіграванням</p></div>
+        <span class="bonus__counter bonus__counter--m">0/5</span>
+        <div class="bonus__foot">
+          <div class="bonus__price"><b>220</b><em>NP</em><small>Naughty Points</small></div>
+          <button class="btn btn--cta btn--md bonus__btn" type="button">Забрати</button>
+        </div>
+      </div>
+    </article>
+    <article class="bonus" data-type="pwb">
+      <div class="bonus__visual">
+        <img class="bonus__img d-only" src="assets/card6.png" alt="" loading="lazy">
+        <img class="bonus__img m-only" src="assets/cardm6.png" alt="" loading="lazy">
+        <span class="bonus__type">PWB</span>
+        <span class="bonus__counter"><i></i>0/5</span>
+      </div>
+      <div class="bonus__body">
+        <div class="bonus__head"><h3 class="bonus__title">Бонус 200 ₴</h3><p class="bonus__sub">Бонус з відіграванням</p></div>
+        <span class="bonus__counter bonus__counter--m">0/5</span>
+        <div class="bonus__foot">
+          <div class="bonus__price"><b>400</b><em>NP</em><small>Naughty Points</small></div>
+          <button class="btn btn--cta btn--md bonus__btn" type="button">Забрати</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="note reveal">Номінали та вартість бонусів демонстраційні. Ліміт 5 обмінів — спільний для всіх номіналів одного типу.</p>
+  <details class="accordion reveal">
+    <summary>Мої бонуси · 2</summary>
+    <div class="accordion__body"><p>15 FS — активовано 22.12 · Фрібет 100 ₴ — активовано 23.12</p></div>
+  </details>
+</section>
+
+<!-- ============ SANTI'S TOP LIST ============ -->
+<section class="section" id="top" aria-labelledby="top-title">
+  <div class="section__head section__head--top reveal">
+    <div>
+      <p class="eyebrow">найнеслухняніші забирають усе</p>
+      <h2 class="h2" id="top-title">Santi’s Top List</h2>
+    </div>
+    <div class="top-prize">
+      <p class="top-prize__label">Призовий фонд</p>
+      <div class="plate plate--md"><span class="plate__l"></span><span class="plate__body">500 000 ₴</span><span class="plate__r"></span></div>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="top__board">
+      <div class="podium">
+        <figure class="polaroid polaroid--2" style="--rot:-3deg">
+          <div class="polaroid__photo"><span>2</span></div>
+          <figcaption><span class="polaroid__id">ID 27***84</span><span class="polaroid__meta"><b>80 000 ₴</b><span>9 300 NP</span></span></figcaption>
+        </figure>
+        <figure class="polaroid polaroid--1" style="--rot:2deg">
+          <div class="polaroid__photo"><span>1</span></div>
+          <img class="polaroid__kiss" src="assets/pomada.png" width="98" height="71" alt="">
+          <figcaption><span class="polaroid__id">ID 48***21</span><span class="polaroid__meta"><b>120 000 ₴</b><span>9 650 NP</span></span></figcaption>
+        </figure>
+        <figure class="polaroid polaroid--3" style="--rot:-2.5deg">
+          <div class="polaroid__photo"><span>3</span></div>
+          <figcaption><span class="polaroid__id">ID 91***32</span><span class="polaroid__meta"><b>60 000 ₴</b><span>8 950 NP</span></span></figcaption>
+        </figure>
+      </div>
+
+      <div class="table" role="table" aria-label="Рейтинг">
+        <div class="table__head" role="row"><span role="columnheader">Місце</span><span role="columnheader">Гравець</span><span role="columnheader">Бали</span><span role="columnheader">Приз</span></div>
+        <div class="table__row" role="row"><b>4</b><span>ID 35***67</span><span>8 600 NP</span><strong>45 000 ₴</strong></div>
+        <div class="table__row" role="row"><b>5</b><span>ID 62***19</span><span>8 250 NP</span><strong>40 000 ₴</strong></div>
+        <div class="table__row" role="row"><b>10</b><span>ID 15***44</span><span>6 900 NP</span><strong>35 000 ₴</strong></div>
+        <div class="table__row" role="row"><b>15</b><span>ID 80***03</span><span>4 350 NP</span><strong>30 000 ₴</strong></div>
+        <div class="table__row is-you" role="row"><b>#18</b><span><i class="you-chip">Ти</i>ID 73***09</span><span>3 750 NP</span><strong>—</strong></div>
+        <div class="table__row" role="row"><b>20</b><span>ID 27***58</span><span>3 400 NP</span><strong>25 000 ₴</strong></div>
+        <div class="table__row is-extra" role="row"><b>30</b><span>ID 51***72</span><span>2 600 NP</span><strong>20 000 ₴</strong></div>
+        <div class="table__row is-extra" role="row"><b>40</b><span>ID 09***36</span><span>1 900 NP</span><strong>18 000 ₴</strong></div>
+        <div class="table__row is-extra" role="row"><b>50</b><span>ID 44***90</span><span>1 400 NP</span><strong>15 000 ₴</strong></div>
+        <div class="table__row is-extra" role="row"><b>60</b><span>ID 66***25</span><span>1 050 NP</span><strong>12 000 ₴</strong></div>
+      </div>
+      <button class="btn btn--outline-light btn--block table__more m-only" type="button" aria-expanded="false">Усі призові місця · 12</button>
+    </div>
+
+    <aside class="side-card reveal">
+      <div class="side-card__photo">
+        <div class="side-art" aria-hidden="true">
+          <div class="side-art__lit"><i class="glow glow--70"></i><i class="glow glow--71"></i><i class="glow glow--72"></i></div>
+          <i class="side-art__stick side-art__stick--a"></i>
+          <i class="side-art__stick side-art__stick--b"></i>
+          <img class="side-art__santa" src="assets/side-santa.png" width="340" height="367" alt="" loading="lazy">
+        </div>
+        <p class="side-card__quote d-only">«Я бачу, хто тут найнеслухняніший.»</p>
+      </div>
+      <div class="side-card__text">
+        <p class="side-card__quote m-only">«Я бачу, хто тут найнеслухняніший.»</p>
+        <ul class="facts">
+          <li><span class="d-only">Рейтинг рахує всі зароблені бали. Обмін на бонуси твоє місце не знижує.</span><span class="m-only">Обмін на бонуси місце не знижує.</span></li>
+          <li>За однакових балів вище той, хто набрав їх раніше.</li>
+          <li>Призові місця: 1–5, 10, 15, 20, 30, 40, 50, 60.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ GAMES ============ -->
+<section class="section" id="games" aria-labelledby="games-title">
+  <div class="section__head reveal">
+    <div>
+      <p class="eyebrow">Вечірка продовжується в Casino</p>
+      <h2 class="h2" id="games-title">Акційні ігри</h2>
+    </div>
+    <a class="btn btn--outline d-only" href="#">Усі акційні ігри</a>
+  </div>
+  <div class="games reveal-stagger">
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile1.png" alt="" loading="lazy"></span><b>Назва слоту 1</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile2.png" alt="" loading="lazy"></span><b>Назва слоту 2</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile3.png" alt="" loading="lazy"></span><b>Назва слоту 3</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile4.png" alt="" loading="lazy"></span><b>Назва слоту 4</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile5.png" alt="" loading="lazy"></span><b>Назва слоту 4</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile6.png" alt="" loading="lazy"></span><b>Назва слоту 5</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile7.png" alt="" loading="lazy"></span><b>Назва слоту 6</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile8.png" alt="" loading="lazy"></span><b>Назва слоту 7</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile9.png" alt="" loading="lazy"></span><b>Назва слоту 8</b><small>Провайдер</small></a>
+    <a class="game" href="#"><span class="game__thumb"><img src="assets/tile10.png" alt="" loading="lazy"></span><b>Назва слоту 8</b><small>Провайдер</small></a>
+  </div>
+  <a class="btn btn--outline btn--block m-only games__all" href="#">Усі акційні ігри</a>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq reveal" aria-label="Питання">
+  <details class="accordion">
+    <summary>Як взяти участь</summary>
+    <div class="accordion__body"><p>Натисни «Взяти участь», грай у Sports та Casino — Naughty Points нараховуються автоматично за кожну ставку.</p></div>
+  </details>
+  <details class="accordion">
+    <summary>Що таке Naughty Points</summary>
+    <div class="accordion__body"><p>NP — бали акції. Їх можна обміняти на бонуси в Naughty List, а всі зароблені бали йдуть у рейтинг Santi’s Top List.</p></div>
+  </details>
+  <details class="accordion">
+    <summary>Правила акції</summary>
+    <div class="accordion__body"><p>Акція триває з 21 грудня по 10 січня у три етапи: Pre-party, Party та After-party. Повні правила — на сторінці умов.</p></div>
+  </details>
+</section>
+
+</div>
+</main>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

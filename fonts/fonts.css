@@ -1,0 +1,7 @@
+/* TT Supermolot Neue (Trial) — from the Figma mockup */
+@font-face{font-family:'TT Supermolot Neue';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ttsn-regular.woff2) format('woff2');}
+@font-face{font-family:'TT Supermolot Neue';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/ttsn-bold.woff2) format('woff2');}
+@font-face{font-family:'TT Supermolot Neue Condensed';font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/ttsn-cond-bold-italic.woff2) format('woff2');}
+@font-face{font-family:'TT Supermolot Neue Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(../fonts/ttsn-cond-extrabold-italic.woff2) format('woff2');}
+@font-face{font-family:'TT Supermolot Neue Expanded';font-style:italic;font-weight:800;font-display:swap;src:url(../fonts/ttsn-exp-extrabold-italic.woff2) format('woff2');}
+@font-face{font-family:'TT Supermolot Neue';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/ttsn-medium.woff2) format('woff2');}
