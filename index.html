@@ -196,12 +196,34 @@
       <button class="tabs__btn" role="tab" aria-selected="false" data-filter="freebet">Freebet</button>
       <button class="tabs__btn" role="tab" aria-selected="false" data-filter="pwb">PWB</button>
     </div>
-    <button class="my-bonuses" type="button" aria-expanded="false" aria-controls="my-bonuses-list"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h12v3H2zM3 9h10v5H3z" fill="#ff6f00"/><path d="M8 6v8" stroke="#1a1a23" stroke-width="1.4"/><path d="M8 6C6.5 3 4 3.2 4.4 4.8 4.7 6 8 6 8 6zm0 0c1.5-3 4-2.8 3.6-1.2C11.3 6 8 6 8 6z" fill="none" stroke="#ff6f00" stroke-width="1.2"/></svg><span>Мої бонуси</span><i>2</i></button>
+    <button class="my-bonuses" type="button" aria-pressed="false" aria-controls="my-bonuses-list"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h12v3H2zM3 9h10v5H3z" fill="#ff6f00"/><path d="M8 6v8" stroke="#1a1a23" stroke-width="1.4"/><path d="M8 6C6.5 3 4 3.2 4.4 4.8 4.7 6 8 6 8 6zm0 0c1.5-3 4-2.8 3.6-1.2C11.3 6 8 6 8 6z" fill="none" stroke="#ff6f00" stroke-width="1.2"/></svg><span>Мої бонуси</span><i>2</i></button>
   </div>
 
   <div class="my-bonuses__list" id="my-bonuses-list" hidden>
-    <p><b>15 FS</b><span>активовано 22.12</span></p>
-    <p><b>Фрібет 100 ₴</b><span>активовано 23.12</span></p>
+    <article class="mybonus is-active" data-type="fs">
+      <div class="mybonus__body">
+        <div class="mybonus__top"><span class="mybonus__type">FS</span><span class="mybonus__status"><i></i>Активний</span></div>
+        <div class="mybonus__main"><div class="mybonus__text"><h3>15 FS</h3><p>У слотах Casino</p><small>Діє до 05.01 · 23:59</small></div><a class="btn btn--cta btn--md mybonus__btn" href="#">Грати</a></div>
+      </div>
+    </article>
+    <article class="mybonus is-active" data-type="freebet">
+      <div class="mybonus__body">
+        <div class="mybonus__top"><span class="mybonus__type">Freebet</span><span class="mybonus__status"><i></i>Активний</span></div>
+        <div class="mybonus__main"><div class="mybonus__text"><h3>Фрібет 50 ₴</h3><p>На ставки у Sports</p><small>Діє до 03.01 · 23:59</small></div><a class="btn btn--cta btn--md mybonus__btn" href="#">Зробити ставку</a></div>
+      </div>
+    </article>
+    <article class="mybonus is-used" data-type="fs">
+      <div class="mybonus__body">
+        <div class="mybonus__top"><span class="mybonus__type">FS</span><span class="mybonus__status"><i></i>Використано</span></div>
+        <div class="mybonus__main"><div class="mybonus__text"><h3>25 FS</h3><p>У слотах Casino</p><small>Використано 28.12 о 21:14</small></div></div>
+      </div>
+    </article>
+    <article class="mybonus is-expired" data-type="pwb">
+      <div class="mybonus__body">
+        <div class="mybonus__top"><span class="mybonus__type">PWB</span><span class="mybonus__status"><i></i>Термін минув</span></div>
+        <div class="mybonus__main"><div class="mybonus__text"><h3>Бонус 100 ₴</h3><p>Бонус з відіграванням</p><small>Діяв до 03.01 · 23:59</small></div></div>
+      </div>
+    </article>
   </div>
 
   <div class="bonus-grid" id="bonus-grid">

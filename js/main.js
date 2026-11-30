@@ -238,7 +238,17 @@
     const counter = document.querySelector('[data-bonus-count]');
     const moveInk = b => { ink.style.width = b.offsetWidth + 'px'; ink.style.transform = `translateX(${b.offsetLeft - 4}px)`; };
     const plural = n => (n % 10 === 1 && n % 100 !== 11) ? 'бонус' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'бонуси' : 'бонусів';
+    const myBtn = document.querySelector('.my-bonuses'), myList = document.getElementById('my-bonuses-list'), grid = document.getElementById('bonus-grid');
+    const setMine = on => {
+      if (!myBtn) return;
+      myBtn.setAttribute('aria-pressed', on); tabs.classList.toggle('is-off', on);
+      myList.hidden = !on; grid.hidden = on;
+      btns.forEach(x => x.setAttribute('aria-selected', !on && x.classList.contains('is-active')));
+      if (on) { [...myList.children].forEach((c, i) => c.style.setProperty('--i', i)); myList.classList.remove('is-open'); void myList.offsetWidth; myList.classList.add('is-open'); }
+    };
+    if (myBtn) myBtn.addEventListener('click', () => setMine(myBtn.getAttribute('aria-pressed') !== 'true'));
     btns.forEach(b => b.addEventListener('click', () => {
+      setMine(false);
       btns.forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-selected', x === b); });
       moveInk(b);
       const f = b.dataset.filter; let n = 0;
@@ -281,14 +291,6 @@
     });
   });
 
-  /* ---------- "Мої бонуси" dropdown ---------- */
-  const myBtn = document.querySelector('.my-bonuses'), myList = document.getElementById('my-bonuses-list');
-  if (myBtn && myList) myBtn.addEventListener('click', () => {
-    const open = myList.hidden;
-    myList.hidden = !open; myBtn.setAttribute('aria-expanded', open);
-    if (open) { myList.classList.remove('is-open'); void myList.offsetWidth; myList.classList.add('is-open'); }
-  });
-
   /* ---------- promo code: desktop popover ---------- */
   const promoLink = document.querySelector('.promo-link');
   const promoPop = document.getElementById('promo-pop');
@@ -328,15 +330,4 @@
     if (open) t.querySelectorAll('.is-extra').forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 350, delay: i * 50, easing: 'ease-out', fill: 'backwards' }));
   });
 
-  /* ---------- tilt on polaroids & bonus cards (desktop mouse) ---------- */
-  if (!reduce) document.querySelectorAll('.polaroid').forEach(p => {
-    p.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = p.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      p.style.rotate = `${(x * 2.5).toFixed(2)}deg`;
-      p.style.translate = `${(x * 6).toFixed(1)}px ${(y * 6).toFixed(1)}px`;
-    });
-    p.addEventListener('pointerleave', () => { p.style.rotate = ''; p.style.translate = ''; });
-  });
 })();
