@@ -281,6 +281,14 @@
     });
   });
 
+  /* ---------- "Мої бонуси" dropdown ---------- */
+  const myBtn = document.querySelector('.my-bonuses'), myList = document.getElementById('my-bonuses-list');
+  if (myBtn && myList) myBtn.addEventListener('click', () => {
+    const open = myList.hidden;
+    myList.hidden = !open; myBtn.setAttribute('aria-expanded', open);
+    if (open) { myList.classList.remove('is-open'); void myList.offsetWidth; myList.classList.add('is-open'); }
+  });
+
   /* ---------- promo code: desktop popover ---------- */
   const promoLink = document.querySelector('.promo-link');
   const promoPop = document.getElementById('promo-pop');

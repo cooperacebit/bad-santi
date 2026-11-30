@@ -347,7 +347,15 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
 
 /* filters / tabs */
 .filters { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.filters__meta { color: var(--text-dim); font-size: 16px; }
+.my-bonuses { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line); font-weight: 700; font-size: 14px; white-space: nowrap; transition: border-color .3s, background-color .3s; }
+.my-bonuses:hover, .my-bonuses[aria-expanded="true"] { border-color: rgba(255, 110, 0, .5); background: rgba(255, 110, 0, .06); }
+.my-bonuses i { min-width: 18px; height: 18px; padding: 0 5px; display: grid; place-items: center; background: var(--brand-dark); color: #fff; font-style: normal; font-size: 12px; }
+.my-bonuses__list { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--bg-2); margin-top: -12px; }
+.my-bonuses__list[hidden] { display: none; }
+.my-bonuses__list.is-open { animation: popIn .4s var(--ease-out); }
+.my-bonuses__list p { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 14px; }
+.my-bonuses__list p + p { border-top: 1px solid var(--line); }
+.my-bonuses__list span { color: var(--text-dim); }
 .tabs { position: relative; display: flex; width: 624px; height: 41px; padding: 4px; background: var(--bg-2); }
 .tabs__ink { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; background: var(--hover); transition: transform .45s var(--ease-out), width .45s var(--ease-out); }
 .tabs__btn { position: relative; flex: 1; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--text-dim); transition: color .25s; }
@@ -414,8 +422,8 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
 .top-prize { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .top-prize__label { color: var(--text-dim); font-size: 16px; }
 .top { display: flex; gap: 40px; align-items: flex-start; }
-.top__board { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 40px; }
-.podium { display: flex; justify-content: center; align-items: center; gap: 32px; padding: 12px 0; perspective: 900px; }
+.top__board { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.podium { display: flex; justify-content: center; align-items: center; gap: 20px; height: 198px; perspective: 900px; }
 .polaroid {
   --s: 1; --u: calc(1px * var(--s)); position: relative; width: calc(240 * var(--u)); padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(16 * var(--u));
   background: var(--text); color: var(--text-dark); display: flex; flex-direction: column; gap: calc(10 * var(--u));
@@ -423,6 +431,8 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
   transform: rotate(var(--rot)); transition: transform .5s var(--ease-back);
 }
 .polaroid--1 { --s: 1.08; --u: calc(1px * var(--s)); }
+.podium .polaroid { --u: .6px; }
+.podium .polaroid--1 { --u: .66px; }
 .polaroid:hover { transform: rotate(0) translateY(-5px) scale(1.02); }
 .polaroid__photo { position: relative; height: calc(200 * var(--u)); background: var(--bg-925) url(../assets/pattern-casino.svg) calc(-53 * var(--u)) calc(-168 * var(--u)) / calc(446.7 * var(--u)) no-repeat; overflow: hidden; }
 .polaroid__photo span { position: absolute; left: calc(67.5 * var(--u)); top: calc(64 * var(--u)); font-family: var(--f-exp); font-style: italic; font-weight: 800; font-size: calc(132 * var(--u)); line-height: calc(72 * var(--u)); color: var(--text); padding: calc(40 * var(--u)) calc(24 * var(--u)); margin: calc(-40 * var(--u)) 0 0 calc(-24 * var(--u)); }
@@ -452,6 +462,9 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
 .table__row b { font-family: var(--f-cnd); font-style: italic; font-weight: 700; font-size: 24px; line-height: 24px; }
 .table__row > span:nth-child(3) { color: var(--text-dim); }
 .table__row strong { font-weight: 700; }
+.table__row.is-extra { display: none; }
+.table.is-expanded .table__row.is-extra { display: grid; }
+.table__more { height: 40px; font-size: 14px; border-width: 1px; }
 .table__row.is-you { position: relative; background: var(--highlight); border: 1px solid var(--brand); }
 .table__row.is-you b { color: var(--brand); }
 .table__row.is-you strong { color: var(--text-dim); }
@@ -491,7 +504,8 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
 .facts li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
 
 /* games */
-.games { display: grid; grid-template-columns: repeat(5, 225px); justify-content: space-between; row-gap: 32px; }
+.games { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; }
+.games .game:nth-child(n+9) { display: none; }
 .game { display: flex; flex-direction: column; gap: 4px; }
 .game__thumb { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--bg-3); margin-bottom: 0; }
 .game__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out), filter .4s; }
@@ -527,7 +541,6 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
 @media (min-width: 768px) and (max-width: 1180px) { .kv { --kvs: .7; } }
 @media (max-width: 1365px) {
   .pass__stats { gap: 32px; }
-  .games { grid-template-columns: repeat(5, 1fr); column-gap: 16px; }
   .side-card { width: 360px; }
   .side-card__quote { width: 296px; }
 }
@@ -541,8 +554,6 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
   .stage__rope { display: none; }
   .tabs { width: 520px; }
   .podium { gap: 16px; }
-  .polaroid { --s: .85; --u: calc(1px * var(--s)); }
-  .polaroid--1 { --s: .92; --u: calc(1px * var(--s)); }
 }
 
 /* =========================================================
@@ -608,7 +619,9 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
   .stage__dates { font-size: 12px; margin-top: 0; }
   .stage__status { font-weight: 700; font-size: 10px; color: var(--text); }
   .is-open .stage__status { color: var(--brand); }
-  .filters { flex-direction: column; align-items: stretch; }
+  .filters { flex-direction: column; align-items: stretch; gap: 12px; }
+  .my-bonuses { height: 40px; width: 100%; }
+  .my-bonuses__list { margin-top: -4px; }
   .tabs { width: 100%; }
   .bonus-grid { grid-template-columns: 1fr; gap: 8px; }
   .bonus { flex-direction: row; min-height: 100px; }
@@ -640,17 +653,16 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
   .top__board { gap: 20px; }
   .podium { gap: 0; justify-content: space-between; padding: 8px 0; margin: 0 -7px; }
   /* Figma 375: .44 / .48 — scale with viewport width */
-  .polaroid { --u: calc((100vw - 32px) * .44 / 343); }
-  .polaroid--1 { --u: calc((100vw - 32px) * .48 / 343); }
+  .podium { height: auto; }
+  .podium .polaroid { --u: calc((100vw - 32px) * .44 / 343); }
+  .podium .polaroid--1 { --u: calc((100vw - 32px) * .48 / 343); }
   .polaroid__meta span { font-size: calc(14.8 * var(--u)); }
   .table__head { display: none; }
   .table__head, .table__row { grid-template-columns: 34px 1fr 76px 72px; gap: 8px; padding: 0 12px; }
   .table__row { height: 48px; font-size: 12px; }
   .table__row b { font-size: 16px; line-height: 16px; }
-  .table__row.is-extra { display: none; }
-  .table.is-expanded .table__row.is-extra { display: grid; }
   .you-chip { font-size: 10px; padding: 2px 6px; margin-right: 6px; }
-  .table__more { height: 40px; font-size: 14px; border-width: 1px; }
+  .table__more { margin-top: 0; }
   .side-card { display: flex; flex-direction: row-reverse; position: relative; min-height: 222px; }
   .side-card__photo { position: absolute; inset: 0; height: auto; }
   /* mobile art: Figma 343x222 box pinned right, so wider phones keep the composition */
@@ -739,8 +751,8 @@ p, h1, h2, h3, figure, ul { margin: 0; padding: 0; }
   .kv-badge { padding: 15px 20px; }
   .bonus-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .podium { justify-content: center; gap: 28px; margin: 0; }
-  .polaroid { --u: .47px; }
-  .polaroid--1 { --u: .52px; }
+  .podium .polaroid { --u: .47px; }
+  .podium .polaroid--1 { --u: .52px; }
   .polaroid__meta span { font-size: calc(14.8 * var(--u)); }
   .table__row { height: 56px; font-size: 16px; }
   .table__head, .table__row { grid-template-columns: 64px 1fr 120px 140px; gap: 16px; padding: 0 20px; }

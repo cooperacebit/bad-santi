@@ -196,7 +196,12 @@
       <button class="tabs__btn" role="tab" aria-selected="false" data-filter="freebet">Freebet</button>
       <button class="tabs__btn" role="tab" aria-selected="false" data-filter="pwb">PWB</button>
     </div>
-    <p class="filters__meta d-only">Pre-party&nbsp; · &nbsp;<span data-bonus-count>6</span> бонусів у списку</p>
+    <button class="my-bonuses" type="button" aria-expanded="false" aria-controls="my-bonuses-list"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h12v3H2zM3 9h10v5H3z" fill="#ff6f00"/><path d="M8 6v8" stroke="#1a1a23" stroke-width="1.4"/><path d="M8 6C6.5 3 4 3.2 4.4 4.8 4.7 6 8 6 8 6zm0 0c1.5-3 4-2.8 3.6-1.2C11.3 6 8 6 8 6z" fill="none" stroke="#ff6f00" stroke-width="1.2"/></svg><span>Мої бонуси</span><i>2</i></button>
+  </div>
+
+  <div class="my-bonuses__list" id="my-bonuses-list" hidden>
+    <p><b>15 FS</b><span>активовано 22.12</span></p>
+    <p><b>Фрібет 100 ₴</b><span>активовано 23.12</span></p>
   </div>
 
   <div class="bonus-grid" id="bonus-grid">
@@ -304,10 +309,6 @@
   </div>
 
   <p class="note reveal">Номінали та вартість бонусів демонстраційні. Ліміт 5 обмінів — спільний для всіх номіналів одного типу.</p>
-  <details class="accordion reveal">
-    <summary>Мої бонуси · 2</summary>
-    <div class="accordion__body"><p>15 FS — активовано 22.12 · Фрібет 100 ₴ — активовано 23.12</p></div>
-  </details>
 </section>
 
 <!-- ============ SANTI'S TOP LIST ============ -->
@@ -354,7 +355,7 @@
         <div class="table__row is-extra" role="row"><b>50</b><span>ID 44***90</span><span>1 400 NP</span><strong>15 000 ₴</strong></div>
         <div class="table__row is-extra" role="row"><b>60</b><span>ID 66***25</span><span>1 050 NP</span><strong>12 000 ₴</strong></div>
       </div>
-      <button class="btn btn--outline-light btn--block table__more m-only" type="button" aria-expanded="false">Усі призові місця · 12</button>
+      <button class="btn btn--outline-light btn--block table__more" type="button" aria-expanded="false">Усі призові місця · 12</button>
     </div>
 
     <aside class="side-card reveal">
