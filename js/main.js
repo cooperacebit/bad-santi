@@ -281,6 +281,35 @@
     });
   });
 
+  /* ---------- promo code: desktop popover ---------- */
+  const promoLink = document.querySelector('.promo-link');
+  const promoPop = document.getElementById('promo-pop');
+  if (promoLink && promoPop) {
+    const input = promoPop.querySelector('input');
+    const pass = promoLink.closest('.pass');
+    const place = () => { const pr = pass.getBoundingClientRect(), ar = promoLink.closest('.pass__actions').getBoundingClientRect(), lr = promoLink.getBoundingClientRect();
+      promoPop.style.top = (lr.bottom - pr.top + 10) + 'px'; promoPop.style.right = (pr.right - ar.right) + 'px'; };
+    const open = () => { place(); pass.classList.add('is-pop'); promoPop.hidden = false; promoPop.classList.remove('is-open'); void promoPop.offsetWidth; promoPop.classList.add('is-open'); promoLink.setAttribute('aria-expanded', 'true'); setTimeout(() => input.focus(), 50); };
+    const close = () => { pass.classList.remove('is-pop'); promoPop.hidden = true; promoLink.setAttribute('aria-expanded', 'false'); };
+    promoLink.addEventListener('click', e => { e.stopPropagation(); promoPop.hidden ? open() : close(); });
+    promoPop.querySelector('.promo-pop__close').addEventListener('click', close);
+    promoPop.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => { if (!promoPop.hidden) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !promoPop.hidden) { close(); promoLink.focus(); } });
+    promoPop.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const code = input.value.trim();
+      if (!code) { input.classList.remove('is-error'); void input.offsetWidth; input.classList.add('is-error'); input.focus(); return; }
+      input.classList.remove('is-error');
+      close();
+      promoLink.classList.add('is-applied');
+      promoLink.querySelector('span').textContent = `Промокод ${code.toUpperCase()} застосовано`;
+      promoLink.querySelector('u').textContent = 'Змінити';
+    });
+    input.addEventListener('input', () => input.classList.remove('is-error'));
+    window.addEventListener('resize', () => { if (!promoPop.hidden) place(); });
+  }
+
   /* ---------- top list: show all (mobile) ---------- */
   const more = document.querySelector('.table__more');
   if (more) more.addEventListener('click', () => {
