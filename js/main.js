@@ -49,9 +49,7 @@
     root.classList.add('is-ready');
     const sc = sceneOf(kvEl.dataset.state); if (sc) replay(sc);
     const prize = document.querySelector('.kv__prize [data-count]');
-    if (prize) countUp(prize, 1600, 1350);
-    const btn = document.querySelector('.kv__btn');
-    if (btn) setTimeout(() => btn.classList.add('btn--shine'), 1800);
+    if (prize) countUp(prize, 2200, 1700);
   });
   const heroImg = document.querySelector(isMobile() ? '.kvm__santa' : '.kv__santa img');
   if (heroImg && !heroImg.complete) {
@@ -66,10 +64,10 @@
   if (kv && !reduce) {
     let mx = 0, my = 0, cx = 0, cy = 0, sy = 0, raf = 0;
     const loop = () => {
-      cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
+      cx += (mx - cx) * 0.035; cy += (my - cy) * 0.035;
       layers.forEach(l => {
         const d = +l.dataset.depth;
-        l.style.translate = `${(cx * 26 * d).toFixed(2)}px ${(cy * 16 * d + sy * d * 0.25).toFixed(2)}px`;
+        l.style.translate = `${(cx * 16 * d).toFixed(2)}px ${(cy * 10 * d + sy * d * 0.2).toFixed(2)}px`;
       });
       const content = kv.querySelector('.kv__content');
       if (!isMobile()) {
@@ -109,12 +107,12 @@
     const rnd = (a, b) => a + Math.random() * (b - a);
     const spawn = init => {
       const m = fx.mode, p = { x: rnd(x0(), w), ph: rnd(0, Math.PI * 2) };
-      if (m === 'party') Object.assign(p, { y: init ? rnd(0, h) : -10, r: rnd(1, 2.6), vy: rnd(.35, .9), vx: rnd(-.2, .2), a: rnd(.4, 1), rot: rnd(0, 3) });
-      else if (m === 'after') Object.assign(p, { y: init ? rnd(0, h) : h + 12, r: rnd(1.5, 4.5), vy: rnd(.25, .6), vx: 0, a: rnd(.25, .6) });
-      else Object.assign(p, { y: init ? rnd(0, h) : h + 10, r: rnd(.6, 2.4), vy: rnd(.25, .95), vx: rnd(-.12, .12), a: rnd(.2, .8) });
+      if (m === 'party') Object.assign(p, { y: init ? rnd(0, h) : -10, r: rnd(1, 2.4), vy: rnd(.18, .45), vx: rnd(-.2, .2), a: rnd(.4, 1), rot: rnd(0, 3) });
+      else if (m === 'after') Object.assign(p, { y: init ? rnd(0, h) : h + 12, r: rnd(1.5, 4.5), vy: rnd(.14, .34), vx: 0, a: rnd(.25, .6) });
+      else Object.assign(p, { y: init ? rnd(0, h) : h + 10, r: rnd(.6, 2.2), vy: rnd(.14, .5), vx: rnd(-.08, .08), a: rnd(.18, .65) });
       return p;
     };
-    const counts = { pre: 46, party: 54, after: 34 };
+    const counts = { pre: 30, party: 34, after: 22 };
     fx.reset = () => { parts = Array.from({ length: counts[fx.mode] || 40 }, () => spawn(true)); };
     const star = (x, y, r) => { ctx.beginPath(); ctx.moveTo(x, y - r * 3); ctx.lineTo(x + r * .6, y - r * .6); ctx.lineTo(x + r * 3, y); ctx.lineTo(x + r * .6, y + r * .6); ctx.lineTo(x, y + r * 3); ctx.lineTo(x - r * .6, y + r * .6); ctx.lineTo(x - r * 3, y); ctx.lineTo(x - r * .6, y - r * .6); ctx.closePath(); ctx.fill(); };
     const frame = t => {
@@ -124,7 +122,7 @@
         if (fx.mode === 'party') {
           p.y += p.vy; p.x += p.vx + Math.sin(t / 700 + p.ph) * .3;
           if (p.y > h + 10) Object.assign(p, spawn(false));
-          ctx.globalAlpha = p.a * (.35 + .65 * Math.abs(Math.sin(t / 260 + p.ph)));
+          ctx.globalAlpha = p.a * (.4 + .6 * Math.abs(Math.sin(t / 520 + p.ph)));
           ctx.fillStyle = p.ph > 3 ? '#fff4e0' : '#ffb35c';
           star(p.x, p.y, p.r);
         } else if (fx.mode === 'after') {
@@ -137,7 +135,7 @@
         } else {
           p.y -= p.vy; p.x += p.vx + Math.sin(t / 900 + p.ph) * 0.25;
           if (p.y < -10) Object.assign(p, spawn(false));
-          ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(t / 220 + p.ph)) * Math.min(1, p.y / (h * 0.35));
+          ctx.globalAlpha = p.a * (0.7 + 0.3 * Math.sin(t / 480 + p.ph)) * Math.min(1, p.y / (h * 0.35));
           const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
           g.addColorStop(0, '#ffd2a1'); g.addColorStop(0.35, '#ff7a1a'); g.addColorStop(1, 'rgba(255,110,0,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
@@ -170,16 +168,16 @@
       const x = mob ? W * (.25 + Math.random() * .75) : 330 + Math.random() * 840;
       const y = mob ? H * Math.random() * .9 : 30 + Math.random() * 470;
       f.style.left = x + 'px'; f.style.top = y + 'px';
-      f.style.setProperty('--d', (mob ? 90 + Math.random() * 90 : 170 + Math.random() * 190) + 'px');
+      f.style.setProperty('--d', (mob ? 80 + Math.random() * 70 : 150 + Math.random() * 140) + 'px');
       box.appendChild(f);
       f.addEventListener('animationend', () => f.remove());
-      sc.classList.add('is-flash'); setTimeout(() => sc.classList.remove('is-flash'), 90);
+      sc.classList.add('is-flash'); setTimeout(() => sc.classList.remove('is-flash'), 160);
       if (wash) { wash.classList.remove('is-on'); void wash.offsetWidth; wash.classList.add('is-on'); }
     }, delay);
-    const burst = (n) => { for (let i = 0; i < n; i++) pop(i * (90 + Math.random() * 90)); };
-    const loop = () => { burst(1 + Math.floor(Math.random() * 3)); timer = setTimeout(loop, 1100 + Math.random() * 1900); };
+    const burst = (n) => { for (let i = 0; i < n; i++) pop(i * (220 + Math.random() * 180)); };
+    const loop = () => { burst(Math.random() < .7 ? 1 : 2); timer = setTimeout(loop, 2800 + Math.random() * 3200); };
     return {
-      start() { if (on) return; on = true; setTimeout(() => burst(4), 450); timer = setTimeout(loop, 2400); },
+      start() { if (on) return; on = true; setTimeout(() => burst(2), 900); timer = setTimeout(loop, 3600); },
       stop() { on = false; clearTimeout(timer); },
     };
   })();
@@ -299,7 +297,7 @@
       if (e.pointerType !== 'mouse') return;
       const r = p.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      p.style.rotate = `${(x * 4).toFixed(2)}deg`;
+      p.style.rotate = `${(x * 2.5).toFixed(2)}deg`;
       p.style.translate = `${(x * 6).toFixed(1)}px ${(y * 6).toFixed(1)}px`;
     });
     p.addEventListener('pointerleave', () => { p.style.rotate = ''; p.style.translate = ''; });
